@@ -34,6 +34,7 @@ service TravelService @(path:'/processor') {
     @Common.Text: TravelStatusName
     TravelStatus
   } actions {
+    action deductDiscount(@(UI.ParameterDefaultValue : 5)percent: Percentage not null @mandatory ) returns Travel;
     action createTravelByTemplate() returns Travel;
     action rejectTravel();
     action acceptTravel();

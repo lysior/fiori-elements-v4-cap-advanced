@@ -17,6 +17,7 @@ entity Travel : managed {
   BookingFee     : Decimal(16, 3);
   TotalPrice     : Decimal(16, 3) @readonly;
   CurrencyCode   : Currency;
+  Progress       : Integer @readonly;
   Description    : String(1024);
   TravelStatus   : Association to TravelStatus @readonly;
   to_Agency      : Association to TravelAgency;
@@ -79,6 +80,10 @@ entity TravelStatus : CodeList {
 
 annotate Travel with @(
 Capabilities: {
+  DeleteRestrictions : {
+       $Type : 'Capabilities.DeleteRestrictionsType',
+      Deletable: TravelStatus.insertDeleteRestriction
+   },  
 	FilterRestrictions : {FilterExpressionRestrictions : [{
 		Property	: 'BeginDate',
 		AllowedExpressions: 'SingleRange'
